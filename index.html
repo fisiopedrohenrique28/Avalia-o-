@@ -111,6 +111,34 @@ svg.anim text{font-size:7.5px;fill:var(--mute);font-family:var(--ff)}
 .rec{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:var(--bg)}
 .rec .top{display:flex;align-items:center;font-weight:700;margin-bottom:8px}
 .btn.s{font-size:12px;padding:4px 9px}
+.vmod{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(12px,env(safe-area-inset-top,0px)) 10px max(12px,env(safe-area-inset-bottom,0px))}
+.vmod[hidden]{display:none}
+.vbox{background:var(--card);color:var(--ink);border-radius:12px;max-width:980px;width:100%;padding:16px}
+.vtop{display:flex;align-items:center;gap:8px;margin-bottom:10px}.vtop h2{margin:0;font-size:17px}.vtop .sp{flex:1}
+.vstage{margin-top:12px;background:#000;border-radius:10px;overflow:auto;max-height:62vh;-webkit-overflow-scrolling:touch}
+.vwrap{position:relative;margin:0 auto}
+.vwrap video{display:block;width:100%;height:auto}
+.vwrap canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.vempty{color:#bbb;text-align:center;padding:48px 12px;margin:0;font-size:14px}
+.vctl{margin-top:8px}
+.vctl .btn{min-width:46px;font-variant-numeric:tabular-nums}
+.vctl input[type=range]{flex:1;min-width:140px;padding:0}
+.vctl select{width:auto}
+.vfr{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;min-width:150px}
+.vhint{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--acc);min-height:1.2em}
+.vsteps{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.vstep{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--bg);font-size:14px}
+.vstep.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.vstep i{width:11px;height:11px;border-radius:50%;flex:none;border:2px solid var(--line)}
+.vstep.ok i{border-color:transparent}
+.vstep .lb{flex:1;min-width:180px}.vstep .st{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.vres{margin-top:12px}
+.vres .kpi .v{font-size:22px}
+.vres .kpi .s{font-size:12px;color:var(--mute);margin-top:4px}
+.vtent{margin-top:10px;font-size:14px}
+.vtent table{font-size:13px}
+.vbox .grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+@media(max-width:560px){.vbox{padding:12px}.vstage{max-height:55vh}}
 </style>
 <header>
   <div class="brand"><img src="data:image/png;base64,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" alt="Logo Pedro Henrique Fisioterapia e Reabilitação"><h1>Avaliação Funcional de MMII<small>Pedro Henrique · Fisioterapia e Reabilitação</small></h1></div>
@@ -338,6 +366,7 @@ svg.anim text{font-size:7.5px;fill:var(--mute);font-family:var(--ff)}
       <div><label>DJ – altura do salto (cm)</label><input type="number" step="0.1" data-k="djh"></div>
       <div><label>IFR / RSI (vazio = calcula)</label><input type="number" step="0.01" data-k="ifr" id="ifrIn"></div>
     </div>
+    <div class="row noprint" style="margin-top:10px"><button class="btn" type="button" id="vidOpen">Medir por vídeo</button><span class="muted">Calcula a altura do salto a partir de uma filmagem lateral.</span></div>
     <div class="res" id="r9"></div><div class="orient" id="o9"></div>
     <label style="margin-top:10px">Observações</label><textarea data-k="obs9"></textarea>
   </div>
@@ -410,6 +439,56 @@ svg.anim text{font-size:7.5px;fill:var(--mute);font-family:var(--ff)}
 </main>
 <nav class="tabbar noprint" aria-label="Seções"><button data-v="pac" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="3.5"/><path d="M22 19v-1a4 4 0 0 0-3-3.9M16 3.2a3.5 3.5 0 0 1 0 6.6"/></svg>Pacientes</button><button data-v="ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 16 0v1"/></svg>Paciente</button><button data-v="testes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12l2 2 4-4"/></svg>Testes</button><button data-v="painel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8.5 6.2-3.2 10H6.7l-3.2-10z"/><path d="M12 8l3.8 2.8-1.4 4.4H9.6l-1.4-4.4z"/></svg>Resultado</button><button data-v="pront"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Prontuário</button></nav>
 <div id="toast" hidden></div>
+<div id="vidModal" class="vmod noprint" role="dialog" aria-modal="true" aria-labelledby="vidTit" hidden>
+ <div class="vbox">
+  <div class="vtop"><h2 id="vidTit">Medir salto por vídeo</h2><span class="sp"></span><button class="btn s" type="button" id="vidClose">Fechar</button></div>
+  <details class="how"><summary><span class="o">▸ Como filmar</span><span class="c">× Fechar</span></summary><div class="howc"><ol>
+   <li>Celular parado (tripé ou apoio), de lado para o paciente, na altura do quadril e a pelo menos 3 m. A câmera não pode se mover durante o vídeo.</li>
+   <li>A trena fica em pé, bem reta, na mesma distância da câmera que o paciente: de preferência logo ao lado de onde ele salta. Se ficar atrás dele (na parede), informe as distâncias para o sistema corrigir.</li>
+   <li>Adesivo de cor forte no maléolo lateral do lado voltado para a câmera.</li>
+   <li>Grave no maior número de quadros por segundo possível (120 ou 240). O deslocamento do maléolo não depende disso, mas o tempo de voo sim.</li>
+   <li>Câmera lenta do iPhone: se o vídeo vier "esticado" (quadros/s do arquivo menores que os da gravação), informe os quadros/s reais da gravação. Se o vídeo tiver trechos em velocidade normal e trechos lentos, use só o resultado pelo deslocamento.</li>
+   <li>Pode filmar as 3 tentativas no mesmo vídeo: a calibração continua valendo enquanto a câmera não se mexer.</li>
+  </ol></div></details>
+  <div class="grid">
+   <div><label for="vidFile">Vídeo</label><input type="file" id="vidFile" accept="video/*"></div>
+   <div><label for="vidTipo">Salto</label><select id="vidTipo"><option value="CMJ">CMJ</option><option value="SJ">SJ</option><option value="DJ">DJ</option></select></div>
+   <div><label for="vidRegua">Régua (escala)</label><select id="vidRegua"><option value="trena">Trena com adesivos</option><option value="membro">Membro inferior (EIAS–maléolo)</option><option value="outra">Outra medida conhecida</option></select></div>
+   <div data-vr="trena"><label for="vidMarcas">Alturas dos adesivos (cm)</label><input id="vidMarcas" inputmode="decimal" placeholder="50, 100, 150"></div>
+   <div data-vr="membro"><label for="vidMembro">EIAS–maléolo lateral (cm)</label><input type="number" step="0.1" id="vidMembro"></div>
+   <div data-vr="outra"><label for="vidOutra">Distância entre os 2 pontos (cm)</label><input type="number" step="0.1" id="vidOutra"></div>
+   <div data-vr="trena outra"><label for="vidDCam">Câmera até o paciente (m)</label><input type="number" step="0.01" id="vidDCam" placeholder="opcional"></div>
+   <div data-vr="trena outra"><label for="vidDReg">Régua atrás do paciente (m)</label><input type="number" step="0.01" id="vidDReg" placeholder="0 = ao lado dele"></div>
+   <div><label for="vidFps">Quadros/s do arquivo</label><input type="number" step="1" id="vidFps"></div>
+   <div><label for="vidFpsReal">Quadros/s reais da gravação</label><input type="number" step="1" id="vidFpsReal" placeholder="igual ao arquivo"></div>
+  </div>
+  <div class="vstage" id="vidStage"><div class="vwrap" id="vidWrap" hidden><video id="vidV" playsinline muted preload="auto"></video><canvas id="vidC"></canvas></div><p class="vempty" id="vidEmpty">Escolha o vídeo do salto.</p></div>
+  <div class="row vctl">
+   <button class="btn" type="button" data-vstep="-10" title="10 quadros para trás">−10</button>
+   <button class="btn" type="button" data-vstep="-1" title="Quadro anterior (←)">−1</button>
+   <button class="btn" type="button" id="vidPlay" title="Reproduzir em câmera lenta">▶</button>
+   <button class="btn" type="button" data-vstep="1" title="Próximo quadro (→)">+1</button>
+   <button class="btn" type="button" data-vstep="10" title="10 quadros para frente">+10</button>
+   <input type="range" id="vidSeek" min="0" max="0" value="0" step="1" aria-label="Posição no vídeo">
+   <select id="vidZoom" aria-label="Zoom"><option value="1">Zoom 1×</option><option value="2">Zoom 2×</option><option value="3">Zoom 3×</option><option value="4">Zoom 4×</option></select>
+  </div>
+  <div class="vfr" id="vidFr"></div>
+  <p class="vhint" id="vidHint"></p>
+  <div class="vsteps" id="vidSteps"></div>
+  <div class="vres" id="vidRes"></div>
+  <div class="row" style="margin-top:12px">
+   <label for="vidUsar" style="margin:0">Valor a lançar</label>
+   <select id="vidUsar" style="width:auto"><option value="media">Média dos dois métodos</option><option value="desl">Deslocamento do maléolo</option><option value="voo">Tempo de voo</option></select>
+   <label class="nr" style="margin:0"><input type="checkbox" id="vidObs" checked> Anotar nas observações</label>
+  </div>
+  <div class="row" style="margin-top:10px">
+   <button class="btn p" type="button" id="vidLanca">Lançar na ficha</button>
+   <button class="btn" type="button" id="vidGuarda">Guardar tentativa e marcar a próxima</button>
+   <button class="btn" type="button" id="vidLimpa">Limpar marcações do salto</button>
+  </div>
+  <div class="vtent" id="vidTent"></div>
+ </div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
@@ -911,7 +990,7 @@ const HOW={
    'CMJ: em pé, ele faz um agachamento rápido (contramovimento) e salta o mais alto possível, sem pausa (é o que a animação mostra).',
    'SJ: ele agacha até o joelho ficar a cerca de 90°, segura parado por 2 a 3 segundos e salta sem fazer contramovimento.',
    'DJ: ele cai de uma caixa (anote a altura, ex.: 30 cm), fica o menor tempo possível no chão e salta o mais alto que conseguir.',
-   'Meça com plataforma de contato, tapete ou aplicativo. Faça 3 tentativas e use a melhor. O IFR (RSI) = altura (m) ÷ tempo de contato (s) é calculado automaticamente.'],
+   'Meça com plataforma de contato, tapete, aplicativo ou pelo botão Medir por vídeo (filmagem lateral com uma trena como régua). Faça 3 tentativas e use a melhor. O IFR (RSI) = altura (m) ÷ tempo de contato (s) é calculado automaticamente.'],
   src:'Referência: protocolo de saltos verticais de Bosco et al. (1983).'},
 10:{t:'TUG',
   bg:FLOOR(102)+ln([20,76],[44,76],FIG2,3)+ln([20,48],[20,102],FIG2,3)+ln([42,76],[42,102],FIG2,3)+`<path d="M183 102 l6 -16 l6 16z" fill="${HLC}"/>`+ln([46,110],[186,110],FIG2,1)+tx(116,118,'3 metros','middle'),
@@ -1093,6 +1172,188 @@ $('#sbMig').onclick=async()=>{const l=sbLocais();if(!l.length)return;let n=0;
   for(let i=0;i<l.length;i+=200){const lote=l.slice(i,i+200);const {error}=await store.sb.from(TABELA).upsert(lote.map(a=>({id:a.id,dados:plain(a)})));
     if(error){toast('Falha ao enviar ('+sbErr(error)+'). '+n+' enviado(s).');break}n+=lote.length}
   if(n)toast(n+' registro(s) enviado(s) para a nuvem');sbCarregar()};
+
+/* ===== Medir salto por vídeo =====
+   Escala: trena com adesivos (ajuste linear), membro inferior (EIAS–maléolo) ou outra distância conhecida.
+   Altura 1: deslocamento vertical do maléolo entre a decolagem e o pico × escala (com correção de paralaxe, se informada).
+   Altura 2: tempo de voo, h = g·t²/8 (Bosco et al., 1983). */
+const VKEY='avfunc_video_cfg', G=9.81;
+const V={pts:{},arm:null,fps:30,url:null,tent:[],playing:false};
+const COR={cal:'#00c2ff',dec:'#2ecc71',pico:'#ff9f1a'};
+function vCfgLoad(){let c={};try{c=JSON.parse(localStorage.getItem(VKEY))||{}}catch(e){}
+  $('#vidRegua').value=c.regua||'trena';$('#vidMarcas').value=c.marcas||'50, 100, 150';$('#vidDCam').value=c.dCam??'';$('#vidDReg').value=c.dReg??'';$('#vidOutra').value=c.outra??''}
+function vCfgSave(){try{localStorage.setItem(VKEY,JSON.stringify({regua:$('#vidRegua').value,marcas:$('#vidMarcas').value,dCam:$('#vidDCam').value,dReg:$('#vidDReg').value,outra:$('#vidOutra').value}))}catch(e){}}
+const vNum=s=>{const v=num(String(s??'').replace(',','.'));return v};
+function vMarcas(){return $('#vidMarcas').value.split(/[;,\s]+/).map(s=>num(s)).filter(v=>v!=null&&v>=0)}
+function vItems(){
+  const reg=$('#vidRegua').value, it=[];
+  if(reg==='trena')vMarcas().forEach((cm,i)=>it.push({id:'m'+i,cm,lb:'Adesivo da trena em '+fmt(cm,cm%1?1:0)+' cm',k:'pt',cal:1,cur:fmt(cm,cm%1?1:0)}));
+  if(reg==='membro')it.push({id:'eias',lb:'EIAS (paciente parado em pé)',k:'pt',cal:1,cur:'EIAS'},{id:'mal0',lb:'Maléolo lateral (paciente parado em pé)',k:'pt',cal:1,cur:'Mal'});
+  if(reg==='outra')it.push({id:'ra',lb:'Régua: ponto A',k:'pt',cal:1,cur:'A'},{id:'rb',lb:'Régua: ponto B',k:'pt',cal:1,cur:'B'});
+  if($('#vidTipo').value==='DJ')it.push({id:'cont',lb:'Contato: primeiro quadro com o pé no chão, ao cair da caixa',k:'fr'});
+  it.push({id:'dec',lb:'Decolagem: primeiro quadro com o pé no ar (toque no maléolo)',k:'pt'},
+    {id:'pico',lb:'Pico: maléolo no ponto mais alto (toque no maléolo)',k:'pt'},
+    {id:'ater',lb:'Aterrissagem: primeiro quadro com o pé de volta no chão',k:'fr'});
+  return it}
+const vFpsFile=()=>vNum($('#vidFps').value)||V.fps||30;
+const vFpsReal=()=>vNum($('#vidFpsReal').value)||vFpsFile();
+const vFi=t=>Math.floor(t*vFpsFile()+1e-4);
+const vTot=()=>{const v=$('#vidV');return v.duration&&isFinite(v.duration)?Math.max(1,Math.round(v.duration*vFpsFile())):1};
+function vGo(k){const v=$('#vidV');if(!v.videoWidth)return;vPause();k=Math.max(0,Math.min(vTot()-1,k));v.currentTime=(k+.5)/vFpsFile()}
+function vPause(){const v=$('#vidV');if(!v.paused)v.pause();V.playing=false;$('#vidPlay').textContent='▶'}
+function vLayout(){const v=$('#vidV'),w=$('#vidWrap'),st=$('#vidStage');if(!v.videoWidth)return;
+  const z=+$('#vidZoom').value||1;
+  const base=Math.min(st.clientWidth,Math.max(200,(innerWidth<=560?innerHeight*.55:innerHeight*.62))*v.videoWidth/v.videoHeight);
+  w.style.width=Math.round(base*z)+'px';vDraw()}
+function vScale(){
+  // devolve {b: cm por pixel, up: vetor unitário "para cima" na imagem, f: fator de paralaxe, txt, aviso}
+  const reg=$('#vidRegua').value, P=V.pts, dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  if(reg==='trena'){const m=vItems().filter(i=>i.cal&&P[i.id]).map(i=>({cm:i.cm,...P[i.id]})).sort((a,b)=>a.cm-b.cm);
+    if(m.length<2)return {falta:'Marque pelo menos 2 adesivos da trena.'};
+    const a=m[0],z=m[m.length-1],L=dist(a,z);if(!L||z.cm===a.cm)return {falta:'Os adesivos marcados estão no mesmo ponto.'};
+    const up={x:(z.x-a.x)/L,y:(z.y-a.y)/L}, s=m.map(p=>(p.x-a.x)*up.x+(p.y-a.y)*up.y);
+    const ms=s.reduce((q,x)=>q+x,0)/s.length, mc=m.reduce((q,p)=>q+p.cm,0)/m.length;
+    let sxy=0,sxx=0;s.forEach((x,i)=>{sxy+=(x-ms)*(m[i].cm-mc);sxx+=(x-ms)**2});const b=sxy/sxx, a0=mc-b*ms;
+    const res=m.length>2?Math.max(...s.map((x,i)=>Math.abs(a0+b*x-m[i].cm))):null;
+    const tilt=Math.abs(Math.atan2(up.x,-up.y)*180/Math.PI);
+    return {b,up,f:vParal(),txt:'Trena: '+fmt(b,3)+' cm/pixel'+(res!=null?' · desvio máximo entre os adesivos '+fmt(res)+' cm':''),
+      aviso:(res!=null&&res>1?'Os adesivos não ficaram alinhados com a escala (desvio de '+fmt(res)+' cm): confira as alturas digitadas e os pontos marcados. ':'')+(tilt>5?'A trena aparece inclinada '+fmt(tilt,0)+'° no vídeo; a altura é medida ao longo dela.':'')}}
+  if(reg==='membro'){const L=vNum($('#vidMembro').value);if(!L)return {falta:'Informe o comprimento EIAS–maléolo lateral (cm).'};
+    if(!P.eias||!P.mal0)return {falta:'Marque a EIAS e o maléolo com o paciente parado em pé.'};
+    const d=dist(P.eias,P.mal0);if(!d)return {falta:'EIAS e maléolo estão no mesmo ponto.'};
+    return {b:L/d,up:{x:0,y:-1},f:1,txt:'Membro inferior: '+fmt(L/d,3)+' cm/pixel'}}
+  const D=vNum($('#vidOutra').value);if(!D)return {falta:'Informe a distância entre os 2 pontos da régua (cm).'};
+  if(!P.ra||!P.rb)return {falta:'Marque os 2 pontos da régua.'};
+  const d=dist(P.ra,P.rb);if(!d)return {falta:'Os 2 pontos da régua estão no mesmo lugar.'};
+  return {b:D/d,up:{x:0,y:-1},f:vParal(),txt:'Régua: '+fmt(D/d,3)+' cm/pixel'}}
+function vParal(){const c=vNum($('#vidDCam').value),r=vNum($('#vidDReg').value);return c>0&&r&&c+r>0?c/(c+r):1}
+function vCalc(){
+  const P=V.pts, sc=vScale(), o={sc}, ff=vFpsFile(), fr=vFpsReal();
+  if(!sc.falta&&P.dec&&P.pico){const px=(P.pico.x-P.dec.x)*sc.up.x+(P.pico.y-P.dec.y)*sc.up.y;o.desl=px*sc.b*sc.f}
+  if(P.dec&&P.ater){const n=Math.round((P.ater.t-P.dec.t)*ff);if(n>0){o.tv=n/fr;o.voo=G*o.tv**2/8*100;o.prec=G*o.tv/(4*fr)*100;o.nv=n}}
+  if($('#vidTipo').value==='DJ'&&P.cont&&P.dec){const n=Math.round((P.dec.t-P.cont.t)*ff);if(n>0)o.cont=n/fr*1000}
+  const u=$('#vidUsar').value;
+  o.h=u==='desl'?o.desl??o.voo:u==='voo'?o.voo??o.desl:(o.desl!=null&&o.voo!=null?(o.desl+o.voo)/2:o.desl??o.voo);
+  if(o.h!=null)o.h=Math.round(o.h*10)/10;
+  return o}
+function vRender(){
+  const its=vItems(), P=V.pts, k=vFi($('#vidV').currentTime||0);
+  $('#vidSteps').innerHTML=its.map(i=>{const p=P[i.id],cor=i.cal?COR.cal:COR[i.id]||'var(--acc)';
+    return `<div class="vstep${p?' ok':''}${V.arm===i.id?' on':''}"><i style="${p?'background:'+cor:''}"></i><span class="lb">${i.lb}</span>`
+     +`<span class="st">${p?'quadro '+vFi(p.t):'—'}</span>`
+     +(i.k==='pt'?`<button class="btn s" type="button" data-varm="${i.id}">${V.arm===i.id?'Cancelar':p?'Remarcar':'Marcar'}</button>`
+       :`<button class="btn s" type="button" data-vset="${i.id}">Usar quadro ${k}</button>`)
+     +(p?`<button class="btn s" type="button" data-vgo="${i.id}">Ir</button><button class="btn s d" type="button" data-vdel="${i.id}" aria-label="Apagar">×</button>`:'')+'</div>'}).join('');
+  const it=its.find(i=>i.id===V.arm);
+  $('#vidHint').textContent=!$('#vidV').videoWidth?'':it?'Toque na imagem: '+it.lb.replace(/ \(toque no maléolo\)/,'')+'.':'';
+  const o=vCalc(), out=[];
+  if(o.desl!=null)out.push(`<div class="kpi"><div class="t">Deslocamento do maléolo</div><div class="v">${fmt(o.desl)} cm</div><div class="s">${o.sc.f!==1?'com correção de paralaxe ×'+fmt(o.sc.f,3):'sem correção de paralaxe'}</div></div>`);
+  if(o.voo!=null)out.push(`<div class="kpi"><div class="t">Tempo de voo</div><div class="v">${fmt(o.voo)} cm</div><div class="s">${fmt(o.tv*1000,0)} ms (${o.nv} quadros a ${fmt(vFpsReal(),0)}/s) · ±${fmt(o.prec)} cm por quadro de erro</div></div>`);
+  if(o.cont!=null)out.push(`<div class="kpi"><div class="t">DJ: tempo de contato</div><div class="v">${fmt(o.cont,0)} ms</div>${o.h!=null?`<div class="s">IFR ${fmt((o.h/100)/(o.cont/1000),2)}</div>`:''}</div>`);
+  let msg='';
+  if(o.desl!=null&&o.voo!=null){const d=Math.abs(o.desl-o.voo),n=d<=2?3:d<=4?2:1;
+    msg=`<span class="chip n${n}">Diferença entre os métodos: ${fmt(d)} cm</span> <span class="muted">${n===3?'As duas medidas concordam.':n===2?'Diferença moderada: confira os quadros de decolagem e aterrissagem e a régua.':'Diferença grande: confira a escala, os quadros/s e se o paciente dobrou joelhos ou tornozelos no ar.'}</span>`}
+  const sc=o.sc;
+  $('#vidRes').innerHTML=(out.length?`<div class="kpis">${out.join('')}</div>`:'')
+    +(msg?`<div style="margin-top:8px">${msg}</div>`:'')
+    +`<p class="muted" style="margin:8px 0 0">${sc.falta?sc.falta:sc.txt}${sc.aviso?' <b style="color:var(--warn)">'+sc.aviso+'</b>':''}</p>`;
+  const tp=$('#vidTipo').value;
+  $('#vidLanca').textContent=o.h!=null?`Lançar ${tp} = ${fmt(o.h)} cm na ficha`:'Lançar na ficha';
+  $('#vidLanca').disabled=o.h==null;$('#vidGuarda').disabled=o.h==null;
+  vTentRender();vDraw();vFrame()}
+function vFrame(){const v=$('#vidV');if(!v.videoWidth){$('#vidFr').textContent='';return}
+  const k=vFi(v.currentTime);$('#vidSeek').max=vTot()-1;if(!V.playing)$('#vidSeek').value=k;
+  $('#vidFr').textContent=`Quadro ${k} de ${vTot()-1} · ${fmt(v.currentTime,3)} s · ${fmt(vFpsFile(),0)} quadros/s`;
+  $$('[data-vset]').forEach(b=>b.textContent='Usar quadro '+k)}
+function vDraw(){const v=$('#vidV'),c=$('#vidC');if(!v.videoWidth)return;
+  const dpr=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(!w)return;
+  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+  const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+  const s=w/v.videoWidth,P=V.pts,its=vItems();
+  const mark=(p,cor,txt)=>{const x=p.x*s,y=p.y*s;g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.7)';
+    const cr=()=>{g.beginPath();g.arc(x,y,8,0,7);g.moveTo(x-14,y);g.lineTo(x-3,y);g.moveTo(x+3,y);g.lineTo(x+14,y);g.moveTo(x,y-14);g.lineTo(x,y-3);g.moveTo(x,y+3);g.lineTo(x,y+14);g.stroke()};
+    cr();g.lineWidth=1.5;g.strokeStyle=cor;cr();
+    if(txt){g.font='600 12px system-ui,sans-serif';g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.75)';g.strokeText(txt,x+12,y-10);g.fillStyle=cor;g.fillText(txt,x+12,y-10)}};
+  its.forEach(i=>{const p=P[i.id];if(p&&i.k==='pt')mark(p,i.cal?COR.cal:COR[i.id],i.cal?i.cur:i.id==='dec'?'decolagem':'pico')});
+  if(P.dec&&P.pico){const o=vCalc();g.setLineDash([5,4]);g.lineWidth=1.5;g.strokeStyle='#fff';g.beginPath();g.moveTo(P.dec.x*s,P.dec.y*s);g.lineTo(P.pico.x*s,P.pico.y*s);g.stroke();g.setLineDash([]);
+    if(o.desl!=null){const x=Math.max(P.dec.x,P.pico.x)*s+16,y=(P.dec.y+P.pico.y)/2*s,t=fmt(o.desl)+' cm';g.font='700 14px system-ui,sans-serif';g.lineWidth=4;g.strokeStyle='rgba(0,0,0,.8)';g.strokeText(t,x,y);g.fillStyle='#fff';g.fillText(t,x,y)}}}
+function vSetPt(id,e){const v=$('#vidV'),r=v.getBoundingClientRect();
+  V.pts[id]={x:(e.clientX-r.left)/r.width*v.videoWidth,y:(e.clientY-r.top)/r.height*v.videoHeight,t:v.currentTime};
+  const its=vItems(),i=its.findIndex(x=>x.id===id),nx=its.slice(i+1).find(x=>x.k==='pt'&&!V.pts[x.id]);
+  V.arm=its[i]?.cal&&nx&&nx.cal?nx.id:null;vRender()}
+async function vDetectFps(v){
+  if(!('requestVideoFrameCallback' in HTMLVideoElement.prototype))return null;
+  return new Promise(res=>{const ts=[];let done=false;
+    const end=()=>{if(done)return;done=true;v.pause();v.playbackRate=1;
+      const d=ts.slice(1).map((t,i)=>t-ts[i]).filter(x=>x>1e-4).sort((a,b)=>a-b);
+      if(!d.length)return res(null);const f=1/d[Math.floor(d.length*.25)];
+      const std=[24,25,30,48,50,60,90,100,120,240,480,960].reduce((a,b)=>Math.abs(b-f)<Math.abs(a-f)?b:a);
+      res(Math.abs(std-f)/f<.06?std:Math.round(f))};
+    const cb=(now,md)=>{ts.push(md.mediaTime);if(ts.length>=16)end();else v.requestVideoFrameCallback(cb)};
+    v.requestVideoFrameCallback(cb);v.playbackRate=.25;v.currentTime=0;
+    v.play().catch(()=>end());setTimeout(end,3500)})}
+function vTentRender(){const tp=$('#vidTipo').value,t=V.tent.filter(x=>x.tipo===tp);
+  if(!t.length){$('#vidTent').innerHTML='';return}
+  const best=vBest(t);
+  $('#vidTent').innerHTML=`<div class="sub" style="margin-top:6px">Tentativas guardadas (${tp})</div><div class="tw"><table><tr><th>#</th><th>Lançado</th><th>Deslocamento</th><th>Tempo de voo</th>${tp==='DJ'?'<th>Contato</th><th>IFR</th>':''}<th></th></tr>`
+   +t.map((x,i)=>`<tr${x===best?' style="font-weight:700"':''}><td>${i+1}${x===best?' ★':''}</td><td>${fmt(x.h)} cm</td><td>${x.desl!=null?fmt(x.desl)+' cm':'—'}</td><td>${x.voo!=null?fmt(x.voo)+' cm':'—'}</td>${tp==='DJ'?`<td>${x.cont!=null?fmt(x.cont,0)+' ms':'—'}</td><td>${x.cont?fmt((x.h/100)/(x.cont/1000),2):'—'}</td>`:''}<td><button class="btn s d" type="button" data-vtdel="${V.tent.indexOf(x)}" aria-label="Apagar tentativa">×</button></td></tr>`).join('')
+   +`</table></div><div class="row" style="margin-top:8px"><button class="btn p" type="button" id="vidBest">Lançar a melhor (${fmt(best.h)} cm${tp==='DJ'&&best.cont?', IFR '+fmt((best.h/100)/(best.cont/1000),2):''})</button></div>`;
+  $('#vidBest').onclick=()=>vLancar(best,t.length)}
+function vBest(t){return $('#vidTipo').value==='DJ'&&t.every(x=>x.cont)?t.reduce((a,b)=>b.h/b.cont>a.h/a.cont?b:a):t.reduce((a,b)=>b.h>a.h?b:a)}
+function vSnap(){const o=vCalc();return {tipo:$('#vidTipo').value,h:o.h,desl:o.desl,voo:o.voo,cont:o.cont}}
+function vLancar(x,nTent){if(x.h==null)return;
+  const set=(k,val)=>{const el=$(`[data-k="${k}"]`);el.value=val;el.dispatchEvent(new Event('input',{bubbles:true}))};
+  const tp=x.tipo, k={CMJ:'cmj',SJ:'sj',DJ:'djh'}[tp];
+  set(k,x.h);if(tp==='DJ'&&x.cont!=null){set('djt',Math.round(x.cont));if(!$('#ifrIn').value)refresh()}
+  if($('#vidObs').checked){const reg=$('#vidRegua').value,sc=vScale();
+    const linha=`Vídeo ${tp}${nTent>1?' (melhor de '+nTent+' tentativas)':''}: deslocamento do maléolo ${x.desl!=null?fmt(x.desl)+' cm':'—'}; tempo de voo ${x.voo!=null?fmt(x.voo)+' cm':'—'}${x.cont!=null?'; contato '+fmt(x.cont,0)+' ms':''}; régua: ${reg==='trena'?'trena':reg==='membro'?'membro inferior '+fmt(vNum($('#vidMembro').value))+' cm':'medida conhecida'}${sc.f&&sc.f!==1?' (paralaxe ×'+fmt(sc.f,3)+')':''}; ${fmt(vFpsReal(),0)} quadros/s.`;
+    const ob=$('[data-k="obs9"]');set('obs9',(ob.value?ob.value.replace(/\s+$/,'')+'\n':'')+linha)}
+  toast(`${tp} = ${fmt(x.h)} cm lançado na ficha. Salve a avaliação para guardar.`)}
+function vOpen(){vCfgLoad();$('#vidModal').hidden=false;document.body.style.overflow='hidden';vToggleRegua();vRender();setTimeout(vLayout,0)}
+function vClose(){vPause();$('#vidModal').hidden=true;document.body.style.overflow='';V.arm=null}
+function vToggleRegua(){const r=$('#vidRegua').value;$$('[data-vr]').forEach(el=>el.hidden=!el.dataset.vr.split(' ').includes(r))}
+$('#vidOpen').onclick=vOpen;$('#vidClose').onclick=vClose;
+$('#vidModal').addEventListener('click',e=>{if(e.target.id==='vidModal')vClose()});
+$('#vidFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const v=$('#vidV');
+  if(V.url)URL.revokeObjectURL(V.url);V.url=URL.createObjectURL(f);V.pts={};V.arm=null;V.tent=[];$('#vidFps').value='';$('#vidFpsReal').value='';
+  v.src=V.url;$('#vidEmpty').textContent='Carregando…';$('#vidEmpty').hidden=false;$('#vidWrap').hidden=true;
+  const ok=await new Promise(r=>{v.addEventListener('loadeddata',()=>r(true),{once:true});v.addEventListener('error',()=>r(false),{once:true})});
+  if(!ok){$('#vidEmpty').textContent='Este navegador não conseguiu abrir o vídeo. Vídeos HEVC do iPhone abrem no Safari; em outros navegadores, grave em "Mais compatível" (Ajustes › Câmera › Formatos) ou converta para MP4 (H.264).';$('#vidWrap').hidden=true;$('#vidEmpty').hidden=false;return}
+  $('#vidWrap').hidden=false;$('#vidEmpty').hidden=true;vLayout();
+  $('#vidHint').textContent='Detectando quadros por segundo…';
+  const f2=await vDetectFps(v);V.fps=f2||30;$('#vidFps').value=V.fps;
+  if(!f2)toast('Não foi possível detectar os quadros/s: confira o valor do campo.');
+  const first=vItems().find(i=>i.cal);V.arm=first?first.id:null;vGo(0);vRender()});
+const vv=$('#vidV');
+['seeked','loadedmetadata','pause'].forEach(ev=>vv.addEventListener(ev,()=>{vFrame();vDraw()}));
+vv.addEventListener('timeupdate',vFrame);
+$('#vidC').addEventListener('click',e=>{if(!V.arm){toast('Escolha primeiro o que marcar na lista abaixo do vídeo.');return}vPause();vSetPt(V.arm,e)});
+$$('[data-vstep]').forEach(b=>b.onclick=()=>vGo(vFi(vv.currentTime)+ +b.dataset.vstep));
+$('#vidSeek').addEventListener('input',e=>vGo(+e.target.value));
+$('#vidPlay').onclick=()=>{if(!vv.videoWidth)return;if(V.playing){vPause();vGo(vFi(vv.currentTime));return}
+  V.playing=true;$('#vidPlay').textContent='❚❚';vv.playbackRate=.25;vv.play().catch(()=>vPause());
+  const tick=()=>{if(!V.playing)return;$('#vidSeek').value=vFi(vv.currentTime);vFrame();requestAnimationFrame(tick)};tick()};
+vv.addEventListener('ended',vPause);
+$('#vidZoom').onchange=vLayout;addEventListener('resize',()=>{if(!$('#vidModal').hidden)vLayout()});
+$('#vidSteps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.varm){V.arm=V.arm===d.varm?null:d.varm;vPause()}
+  if(d.vset){if(!vv.videoWidth)return;vPause();V.pts[d.vset]={t:vv.currentTime}}
+  if(d.vgo){const p=V.pts[d.vgo];vGo(vFi(p.t))}
+  if(d.vdel){delete V.pts[d.vdel];if(V.arm===d.vdel)V.arm=null}
+  vRender()});
+$('#vidTent').addEventListener('click',e=>{const b=e.target.closest('[data-vtdel]');if(!b)return;V.tent.splice(+b.dataset.vtdel,1);vRender()});
+$('#vidRegua').onchange=()=>{vItems();Object.keys(V.pts).forEach(k=>{if(/^(m\d+|eias|mal0|ra|rb)$/.test(k))delete V.pts[k]});const f=vItems().find(i=>i.cal);V.arm=vv.videoWidth&&f?f.id:null;vToggleRegua();vCfgSave();vRender()};
+['vidMarcas','vidDCam','vidDReg','vidOutra'].forEach(id=>$('#'+id).addEventListener('input',()=>{vCfgSave();vRender()}));
+['vidMembro','vidFps','vidFpsReal','vidUsar'].forEach(id=>$('#'+id).addEventListener('input',vRender));
+$('#vidUsar').addEventListener('change',vRender);
+$('#vidTipo').onchange=()=>{if($('#vidTipo').value!=='DJ')delete V.pts.cont;vRender()};
+$('#vidLanca').onclick=()=>vLancar(vSnap());
+const vLimpa=()=>{['cont','dec','pico','ater'].forEach(k=>delete V.pts[k]);V.arm='dec'};
+$('#vidGuarda').onclick=()=>{const s=vSnap();if(s.h==null)return;V.tent.push(s);vLimpa();vRender();toast('Tentativa guardada. Avance o vídeo até o próximo salto e marque de novo.')};
+$('#vidLimpa').onclick=()=>{vLimpa();vRender()};
+addEventListener('keydown',e=>{if($('#vidModal').hidden)return;if(e.key==='Escape'){vClose();return}
+  if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)&&document.activeElement.type!=='range')return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();vGo(vFi(vv.currentTime)+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?10:1))}});
 
 fill();lista();initStore();
 </script>
